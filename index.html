@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أدواتي | أدوات مجانية وسريعة للجميع</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Font: Cairo -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: 'Cairo', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen">
+
+  <!-- Header -->
+  <header class="border-b border-slate-800 bg-slate-950/50 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="flex items-center gap-2 text-indigo-500 font-black text-2xl">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        <span>أدواتي</span>
+      </div>
+      <p class="text-xs text-slate-400 hidden sm:block">أدوات يومية سهلة - بدون تسجيل وبدون إعلانات مزعجة</p>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <div class="max-w-6xl mx-auto px-4 mt-6">
+    <div class="flex gap-2 border-b border-slate-800 overflow-x-auto pb-2">
+      <button onclick="switchTab('pwd')" id="btn-pwd" class="tab-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white flex items-center gap-2 transition">
+        <i class="fa-solid fa-key"></i> مولد كلمة السر
+      </button>
+      <button onclick="switchTab('expense')" id="btn-expense" class="tab-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-slate-800 text-slate-400 hover:text-white flex items-center gap-2 transition">
+        <i class="fa-solid fa-wallet"></i> حاسبة المصاريف
+      </button>
+      <button onclick="switchTab('editor')" id="btn-editor" class="tab-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-slate-800 text-slate-400 hover:text-white flex items-center gap-2 transition">
+        <i class="fa-solid fa-image"></i> محرر الصور
+      </button>
+    </div>
+  </div>
+
+  <main class="max-w-6xl mx-auto px-4 py-8">
+
+    <!-- 🔐 الأداة الأولى: مولد كلمات السر -->
+    <section id="tool-pwd" class="tool-card space-y-6 max-w-xl mx-auto bg-slate-950 border border-slate-800 p-6 sm:p-8 rounded-2xl shadow-xl">
+      <div class="text-center">
+        <h1 class="text-2xl font-bold mb-2">مولد كلمات السر القوية</h1>
+        <p class="text-slate-400 text-sm">أنشئ كلمة سر آمنة وغير قابلة للاختراق بضغطة زر</p>
+      </div>
+
+      <!-- النتيجة والنسخ -->
+      <div class="relative">
+        <input type="text" id="pwdResult" readonly class="w-full bg-slate-900 border border-slate-700 rounded-xl py-3 px-4 pr-12 font-mono text-lg text-indigo-400 text-left dir-ltr focus:outline-none" placeholder="اضغط إنشاء...">
+        <button onclick="copyPassword()" class="absolute left-2 top-2 bottom-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 rounded-lg font-bold text-sm transition flex items-center gap-1">
+          <i class="fa-regular fa-copy"></i> نسخ
+        </button>
+      </div>
+
+      <!-- مؤشر القوة -->
+      <div>
+        <div class="flex justify-between text-xs mb-1">
+          <span class="text-slate-400">مستوى القوة:</span>
+          <span id="pwdStrengthText" class="font-bold text-slate-400">-</span>
+        </div>
+        <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+          <div id="pwdStrengthBar" class="h-full w-0 transition-all duration-300"></div>
+        </div>
+      </div>
+
+      <!-- الإعدادات -->
+      <div class="space-y-4 pt-2 border-t border-slate-800">
+        <div>
+          <div class="flex justify-between text-sm mb-2">
+            <span>الطول: <strong id="lengthVal" class="text-indigo-400">16</strong> حرف</span>
+          </div>
+          <input type="range" id="pwdLength" min="6" max="32" value="16" class="w-full accent-indigo-500 bg-slate-800 rounded-lg cursor-pointer">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 text-sm">
+          <label class="flex items-center gap-2 bg-slate-900 p-3 rounded-xl border border-slate-800 cursor-pointer">
+            <input type="checkbox" id="chkUpper" checked class="accent-indigo-500 w-4 h-4"> حروف كبيرة (A-Z)
+          </label>
+          <label class="flex items-center gap-2 bg-slate-900 p-3 rounded-xl border border-slate-800 cursor-pointer">
+            <input type="checkbox" id="chkLower" checked class="accent-indigo-500 w-4 h-4"> حروف صغيرة (a-z)
+          </label>
+          <label class="flex items-center gap-2 bg-slate-900 p-3 rounded-xl border border-slate-800 cursor-pointer">
+            <input type="checkbox" id="chkNumbers" checked class="accent-indigo-500 w-4 h-4"> أرقام (0-9)
+          </label>
+          <label class="flex items-center gap-2 bg-slate-900 p-3 rounded-xl border border-slate-800 cursor-pointer">
+            <input type="checkbox" id="chkSymbols" checked class="accent-indigo-500 w-4 h-4"> رموز (!@#$)
+          </label>
+        </div>
+      </div>
+
+      <button onclick="generatePassword()" class="w-full bg-indigo-600 hover:bg-indigo-700 py-3 rounded-xl font-bold transition flex items-center justify-center gap-2">
+        <i class="fa-solid fa-rotate"></i> إنشاء كلمة سر
+      </button>
+    </section>
+
+    <!-- 💰 الأداة الثانية: حاسبة المصاريف -->
+    <section id="tool-expense" class="tool-card hidden space-y-6 bg-slate-950 border border-slate-800 p-6 sm:p-8 rounded-2xl shadow-xl">
+      <div class="text-center">
+        <h2 class="text-2xl font-bold mb-2">حاسبة المصاريف الشخصية</h2>
+        <p class="text-slate-400 text-sm">سجل مصاريفك وتابعها برسم بياني - يتم حفظ البيانات تلقائياً</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 items-start">
+        <!-- Input Form -->
+        <div class="space-y-4 bg-slate-900 p-5 rounded-xl border border-slate-800">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">اسم المصروف</label>
+            <input type="text" id="expName" placeholder="مثلاً: طعام، إيجار..." class="w-full bg-slate-950 border border-slate-700 rounded-lg py-2 px-3 text-sm focus:outline-none focus:border-indigo-500">
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">المبلغ (ج.م/$)</label>
+              <input type="number" id="expAmount" placeholder="0" class="w-full bg-slate-950 border border-slate-700 rounded-lg py-2 px-3 text-sm focus:outline-none focus:border-indigo-500">
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">الفئة</label>
+              <select id="expCategory" class="w-full bg-slate-950 border border-slate-700 rounded-lg py-2 px-3 text-sm focus:outline-none focus:border-indigo-500">
+                <option value="طعام">طعام</option>
+                <option value="مواصلات">مواصلات</option>
+                <option value="فواتير">فواتير</option>
+                <option value="ترفيه">ترفيه</option>
+                <option value="أخرى">أخرى</option>
+              </select>
+            </div>
+          </div>
+          <button onclick="addExpense()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-lg text-sm transition">
+            + إضافة المصروف
+          </button>
+        </div>
+
+        <!-- Chart & Total -->
+        <div class="space-y-4">
+          <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 flex justify-between items-center">
+            <span class="text-slate-400">إجمالي المصاريف:</span>
+            <span id="totalAmount" class="text-xl font-black text-emerald-400">0 ج.م</span>
+          </div>
+
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-800 h-64 flex items-center justify-center">
+            <canvas id="expenseChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table List -->
+      <div class="mt-6">
+        <div class="flex justify-between items-center mb-3">
+          <h3 class="font-bold text-sm text-slate-300">سجل المعاملات</h3>
+          <button onclick="clearExpenses()" class="text-xs text-rose-400 hover:underline">مسح الكل</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-right text-slate-400">
+            <thead class="bg-slate-900 text-xs text-slate-300 uppercase">
+              <tr>
+                <th class="p-3">العنوان</th>
+                <th class="p-3">الفئة</th>
+                <th class="p-3">المبلغ</th>
+                <th class="p-3 text-center">حذف</th>
+              </tr>
+            </thead>
+            <tbody id="expenseList" class="divide-y divide-slate-800">
+              <!-- JS Injected -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🖼️ الأداة الثالثة: محرر الصور البسيط -->
+    <section id="tool-editor" class="tool-card hidden space-y-6 bg-slate-950 border border-slate-800 p-6 sm:p-8 rounded-2xl shadow-xl">
+      <div class="text-center">
+        <h2 class="text-2xl font-bold mb-2">محرر الصور السريع</h2>
+        <p class="text-slate-400 text-sm">عدل صورك فورياً وبسرعة داخل متصفحك بشكل آمن 100%</p>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6">
+        <!-- Upload & Canvas Container -->
+        <div class="lg:col-span-2 space-y-4">
+          <div id="dropZone" class="border-2 border-dashed border-slate-700 rounded-2xl p-8 text-center bg-slate-900/50 hover:bg-slate-900 transition cursor-pointer">
+            <input type="file" id="imageLoader" accept="image/*" class="hidden">
+            <i class="fa-solid fa-cloud-arrow-up text-4xl text-indigo-400 mb-3"></i>
+            <p class="font-bold">اضغط هنا أو اسحب الصورة لرفعها</p>
+            <p class="text-xs text-slate-500 mt-1">PNG, JPG, WEBP</p>
+          </div>
+
+          <div class="relative bg-slate-900 rounded-2xl border border-slate-800 p-2 min-h-[300px] flex items-center justify-center overflow-hidden">
+            <canvas id="imageCanvas" class="max-w-full max-h-[400px] rounded-lg shadow-md hidden"></canvas>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 space-y-5">
+          <h3 class="font-bold text-sm text-indigo-400 border-b border-slate-800 pb-2">أدوات التعديل</h3>
+
+          <!-- Brightness -->
+          <div>
+            <label class="block text-xs mb-1">الإضاءة/التغميق</label>
+            <input type="range" id="brightness" min="0" max="200" value="100" class="w-full accent-indigo-500 bg-slate-800 rounded-lg">
+          </div>
+
+          <!-- Filters -->
+          <div class="space-y-2">
+            <label class="block text-xs">الفلاتر السريعة</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="setFilter('none')" class="bg-slate-800 text-xs py-2 rounded-lg hover:bg-slate-700">عادي</button>
+              <button onclick="setFilter('grayscale')" class="bg-slate-800 text-xs py-2 rounded-lg hover:bg-slate-700">أبيض وأسود</button>
+              <button onclick="setFilter('sepia')" class="bg-slate-800 text-xs py-2 rounded-lg hover:bg-slate-700">Sepia (كلاسيك)</button>
+              <button onclick="setFilter('invert')" class="bg-slate-800 text-xs py-2 rounded-lg hover:bg-slate-700">العكس (Invert)</button>
+            </div>
+          </div>
+
+          <!-- Crop Simulation -->
+          <div class="pt-2 border-t border-slate-800">
+            <button onclick="cropSquare()" class="w-full bg-slate-800 hover:bg-slate-700 text-xs py-2.5 rounded-lg flex items-center justify-center gap-2">
+              <i class="fa-solid fa-crop"></i> قص مربع (1:1)
+            </button>
+          </div>
+
+          <!-- Download -->
+          <button onclick="downloadImage()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl transition flex items-center justify-center gap-2 mt-4">
+            <i class="fa-solid fa-download"></i> تحميل الصورة المعدلة
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
